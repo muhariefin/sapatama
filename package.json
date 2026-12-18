@@ -1,0 +1,27 @@
+{
+  "name": "sapatama-mpls",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ink": "node scripts/build-ink.mjs",
+    "validate:ink": "node ../.agents/skills/branching-hub-visual-novel/scripts/validate-ink-story.mjs narrative/story.en.ink --strict-tags && node ../.agents/skills/branching-hub-visual-novel/scripts/validate-ink-story.mjs narrative/story.id.ink --strict-tags",
+    "dev": "npm run build:ink && vite",
+    "build": "npm run build:ink && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "inkjs": "^2.3.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
