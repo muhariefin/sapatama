@@ -212,13 +212,13 @@ export function TitleScreen() {
 
             <button
               type="button"
-              className={`apple-toolbar-pill ${isFullscreen ? 'active' : ''}`}
+              className={`apple-toolbar-pill apple-toolbar-fs-btn ${isFullscreen ? 'active' : ''}`}
               onClick={() => void toggleFullscreen()}
               aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
               title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
               aria-pressed={isFullscreen}
             >
-              {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
               <span className="toolbar-fs-label">
                 {isFullscreen ? t.fullscreenExitShort : t.fullscreenLabel}
               </span>
