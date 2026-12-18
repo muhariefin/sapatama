@@ -121,6 +121,16 @@ export function VisualNovelStage() {
     }
   };
 
+  const handleStageTap = (e: React.MouseEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('button, a, input, select, .vn-choice-stack, .vn-text-box')) {
+      return;
+    }
+    if (isTyping || currentChoices.length === 0) {
+      handleBoxTap();
+    }
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -239,7 +249,7 @@ export function VisualNovelStage() {
   const t = UI_STRINGS[locale];
 
   return (
-    <main className="vn-stage" aria-label="MPLS Story Scene">
+    <main className="vn-stage" aria-label="MPLS Story Scene" onClick={handleStageTap}>
       {/* Z-0: Blurred Depth-of-Field Background */}
       <img
         key={stageState.backgroundId}
@@ -319,7 +329,9 @@ export function VisualNovelStage() {
 
       {/* Z-10: Proportional Social-Location Character Stage (Depan-Belakang & Berhadapan) */}
       <div
-        className={`vn-portraits-layer ${stagingLayout} ${dualActive ? 'dual-cast' : 'solo-cast'}`}
+        className={`vn-portraits-layer ${stagingLayout} ${dualActive ? 'dual-cast' : 'solo-cast'} ${
+          hasChoices ? 'with-choices' : ''
+        }`}
       >
         {leftChar && (
           <div
@@ -364,7 +376,7 @@ export function VisualNovelStage() {
       </div>
 
       {/* Z-25 / Z-40: Dialogue / Narration Box + Choice Stack IN FRONT + Gold Next CTA */}
-      <div className="vn-dialogue-region">
+      <div className={`vn-dialogue-region ${hasChoices ? 'has-choices' : ''}`}>
         <div className={`vn-text-box-wrapper ${boxStateClass}`}>
           {speakerChar && (
             <div
@@ -381,7 +393,10 @@ export function VisualNovelStage() {
             className="vn-text-box"
             role="button"
             tabIndex={0}
-            onClick={handleBoxTap}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleBoxTap();
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') handleBoxTap();
             }}
@@ -396,10 +411,13 @@ export function VisualNovelStage() {
           <button
             type="button"
             className="gold-next-btn vn-next-arrow"
-            onClick={handleBoxTap}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleBoxTap();
+            }}
             aria-label="Next"
           >
-            <ArrowRight size={30} strokeWidth={2.8} />
+            <ArrowRight size={28} strokeWidth={2.8} />
           </button>
         )}
 

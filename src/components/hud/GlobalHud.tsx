@@ -3,6 +3,8 @@ import {
   BookOpen,
   Compass,
   Info,
+  Maximize2,
+  Minimize2,
   Monitor,
   Moon,
   Music,
@@ -18,6 +20,7 @@ import { UI_STRINGS } from '../../data/uiStrings';
 import { getTrackProfile, resolveSchoolName } from '../../data/trackDatabase';
 import { getRegionProfile, REGION_DATABASE } from '../../data/regionDatabase';
 import { audioManager, REGIONAL_MUSIC_PALETTES } from '../../core/audioManager';
+import { useFullscreen } from '../../core/fullscreen';
 import { CHARACTERS } from '../../data/characters';
 import { AboutModal } from '../modals/AboutModal';
 import { MusicThemeMode, SpeechStyle, ThemeMode } from '../../types/game';
@@ -55,6 +58,7 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
   } = useGameStore();
 
   const [aboutOpen, setAboutOpen] = useState(false);
+  const { isFullscreen, hintVisible, dismissHint, toggleFullscreen } = useFullscreen();
 
   const t = UI_STRINGS[locale];
   const profile = getTrackProfile(selectedTrackId);
@@ -67,13 +71,16 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 'm' && !(e.target instanceof HTMLInputElement)) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key.toLowerCase() === 'm') {
         toggleMute();
+      } else if (e.key.toLowerCase() === 'f') {
+        void toggleFullscreen();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [toggleMute]);
+  }, [toggleMute, toggleFullscreen]);
 
   const cycleTheme = () => {
     const order: ThemeMode[] = ['system', 'light', 'dark'];
@@ -121,6 +128,17 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
           <button
             type="button"
             className="hud-icon-btn"
+            onClick={() => void toggleFullscreen()}
+            aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+            title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+            aria-pressed={isFullscreen}
+          >
+            {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+          </button>
+
+          <button
+            type="button"
+            className="hud-icon-btn"
             onClick={() => {
               audioManager.unlock();
               setSettingsOpen(!settingsOpen);
@@ -144,6 +162,21 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
           )}
         </div>
       </div>
+
+      {hintVisible && (
+        <div className="fullscreen-hint-toast" role="status" aria-live="polite">
+          <Maximize2 size={14} style={{ flexShrink: 0, color: 'var(--apple-accent)' }} />
+          <span>{t.fullscreenIosHint}</span>
+          <button
+            type="button"
+            className="fullscreen-hint-close"
+            onClick={dismissHint}
+            aria-label={t.close}
+          >
+            <X size={13} />
+          </button>
+        </div>
+      )}
 
       {/* Universal Apple-style Grouped Settings & Accessibility Modal */}
       {settingsOpen && (
@@ -299,6 +332,19 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
             </div>
 
             <div className="apple-settings-group">
+              <div className="setting-row">
+                <span>{t.fullscreenLabel}</span>
+                <button
+                  type="button"
+                  className="btn-secondary-glass compact-btn"
+                  style={{ minHeight: 34, padding: '5px 12px', fontSize: 12.5 }}
+                  onClick={() => void toggleFullscreen()}
+                >
+                  {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                  <span>{isFullscreen ? t.fullscreenExit : t.fullscreenEnter}</span>
+                </button>
+              </div>
+
               <div className="setting-row">
                 <span>{t.themeLabel}</span>
                 <div className="apple-segmented">

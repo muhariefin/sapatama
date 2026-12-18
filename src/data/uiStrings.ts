@@ -151,6 +151,11 @@ export const UI_STRINGS: Record<
     musicFreeNote: string;
     aboutBtnLabel: string;
     aboutTitle: string;
+    fullscreenLabel: string;
+    fullscreenEnter: string;
+    fullscreenExit: string;
+    fullscreenIosHint: string;
+    hubLaunchCta: string;
   }
 > = {
   id: {
@@ -238,6 +243,12 @@ export const UI_STRINGS: Record<
     musicFreeNote: 'Komposisi instrumen Nusantara bebas hak cipta (Web Audio sintetis)',
     aboutBtnLabel: 'Tentang',
     aboutTitle: 'Tentang Sapatama',
+    fullscreenLabel: 'Layar Penuh',
+    fullscreenEnter: 'Layar Penuh',
+    fullscreenExit: 'Keluar Layar Penuh',
+    fullscreenIosHint:
+      'Browser perangkat ini membatasi layar penuh otomatis — ketuk Bagikan → Tambah ke Layar Utama agar tampil penuh.',
+    hubLaunchCta: 'Sapa Sekarang',
   },
   en: {
     badgeRole: 'FRIENDLY MPLS • REG. 12/2026 • PPKSP 46/2023 • LAW 35/2014',
@@ -324,5 +335,11 @@ export const UI_STRINGS: Record<
     musicFreeNote: 'Original copyright-free Nusantara Web Audio soundscape',
     aboutBtnLabel: 'About',
     aboutTitle: 'About Sapatama',
+    fullscreenLabel: 'Fullscreen',
+    fullscreenEnter: 'Enter Fullscreen',
+    fullscreenExit: 'Exit Fullscreen',
+    fullscreenIosHint:
+      'This mobile browser restricts auto-fullscreen — tap Share → Add to Home Screen for a full-screen experience.',
+    hubLaunchCta: 'Greet Now',
   },
 };

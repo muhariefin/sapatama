@@ -227,7 +227,8 @@ export function CampusHub() {
               aria-label={t.chooseCheckinHint}
               title={t.chooseCheckinHint}
             >
-              <ArrowRight size={30} strokeWidth={2.8} />
+              <span className="hub-launch-label">{t.hubLaunchCta}</span>
+              <ArrowRight size={28} strokeWidth={2.8} />
             </button>
           </div>
         </section>

@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Smartphone } from 'lucide-react';
 import { useGameStore } from './store/useGameStore';
-import { UI_STRINGS } from './data/uiStrings';
 import { TitleScreen } from './components/TitleScreen';
 import { CampusHub } from './components/hub/CampusHub';
 import { VisualNovelStage } from './components/stage/VisualNovelStage';
@@ -14,9 +12,8 @@ function getSystemPrefersDark(): boolean {
 }
 
 export function App() {
-  const { mode, locale, settings, error, initApp } = useGameStore();
+  const { mode, settings, error, initApp } = useGameStore();
   const [systemDark, setSystemDark] = useState<boolean>(getSystemPrefersDark);
-  const t = UI_STRINGS[locale];
 
   useEffect(() => {
     initApp();
@@ -64,15 +61,6 @@ export function App() {
       {mode === 'HUB' && <CampusHub />}
       {mode === 'SCENE' && <VisualNovelStage />}
       {mode === 'SUMMARY' && <TermSummaryScreen />}
-
-      {/* Mobile Portrait Orientation Guard */}
-      <div className="rotate-overlay" role="alert">
-        <Smartphone size={48} style={{ transform: 'rotate(90deg)', color: 'var(--apple-accent)' }} />
-        <h2 style={{ margin: 0, fontSize: 20 }}>{t.rotateTitle}</h2>
-        <p style={{ margin: 0, maxWidth: 320, color: 'var(--apple-text-secondary)', fontSize: 14 }}>
-          {t.rotateDesc}
-        </p>
-      </div>
     </div>
   );
 }
