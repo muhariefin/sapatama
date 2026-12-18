@@ -535,7 +535,7 @@ body,
 }
 
 .title-card.title-card-wide {
-  width: min(960px, 94vw);
+  width: min(984px, 94vw);
   max-height: 94dvh;
   padding: clamp(12px, 2dvh, 20px) clamp(18px, 2.8vw, 28px);
   display: flex;
@@ -604,16 +604,16 @@ body,
 .title-crest-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 32px;
-  padding: 0 11px;
+  padding: 0 9px;
   border-radius: 10px;
   background: var(--apple-gold-soft);
   border: 1px solid var(--apple-gold-border);
   color: var(--apple-gold-text);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
   margin-bottom: 10px;
   white-space: nowrap;
