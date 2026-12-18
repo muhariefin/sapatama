@@ -6,7 +6,9 @@ import {
   Building2,
   Info,
   MapPin,
+  Maximize2,
   MessageSquare,
+  Minimize2,
   Monitor,
   Moon,
   RotateCcw,
@@ -14,6 +16,7 @@ import {
   Sparkles,
   Sun,
   User,
+  X,
 } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { LEVEL_TAB_LABELS, UI_STRINGS } from '../data/uiStrings';
@@ -27,6 +30,7 @@ import { getRegionProfile, REGION_DATABASE } from '../data/regionDatabase';
 import { CHARACTERS } from '../data/characters';
 import { generateSwotReport } from '../core/swotAnalyzer';
 import { assetUrl } from '../core/assetUrl';
+import { useFullscreen } from '../core/fullscreen';
 import { CertificateModal } from './modals/CertificateModal';
 import { AboutModal } from './modals/AboutModal';
 import { SchoolLevel, SpeechStyle, StudentGender, ThemeMode } from '../types/game';
@@ -63,6 +67,7 @@ export function TitleScreen() {
 
   const [certPreviewOpen, setCertPreviewOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const { isFullscreen, hintVisible, dismissHint, toggleFullscreen } = useFullscreen();
 
   const t = UI_STRINGS[locale];
   const activeProfile = getTrackProfile(selectedTrackId);
@@ -203,6 +208,20 @@ export function TitleScreen() {
             >
               <Info size={13} />
               <span>{t.aboutBtnLabel}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`apple-toolbar-pill ${isFullscreen ? 'active' : ''}`}
+              onClick={() => void toggleFullscreen()}
+              aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              aria-pressed={isFullscreen}
+            >
+              {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              <span className="toolbar-fs-label">
+                {isFullscreen ? t.fullscreenExitShort : t.fullscreenLabel}
+              </span>
             </button>
           </div>
         </div>
@@ -508,6 +527,21 @@ export function TitleScreen() {
         locale={locale}
         onClose={() => setAboutOpen(false)}
       />
+
+      {hintVisible && (
+        <div className="fullscreen-hint-toast" role="status" aria-live="polite">
+          <Maximize2 size={14} style={{ flexShrink: 0, color: 'var(--apple-accent)' }} />
+          <span>{t.fullscreenIosHint}</span>
+          <button
+            type="button"
+            className="fullscreen-hint-close"
+            onClick={dismissHint}
+            aria-label={t.close}
+          >
+            <X size={13} />
+          </button>
+        </div>
+      )}
     </main>
   );
 }

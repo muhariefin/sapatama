@@ -154,6 +154,7 @@ export const UI_STRINGS: Record<
     fullscreenLabel: string;
     fullscreenEnter: string;
     fullscreenExit: string;
+    fullscreenExitShort: string;
     fullscreenIosHint: string;
     hubLaunchCta: string;
   }
@@ -246,6 +247,7 @@ export const UI_STRINGS: Record<
     fullscreenLabel: 'Layar Penuh',
     fullscreenEnter: 'Layar Penuh',
     fullscreenExit: 'Keluar Layar Penuh',
+    fullscreenExitShort: 'Keluar',
     fullscreenIosHint:
       'Browser perangkat ini membatasi layar penuh otomatis — ketuk Bagikan → Tambah ke Layar Utama agar tampil penuh.',
     hubLaunchCta: 'Sapa Sekarang',
@@ -338,6 +340,7 @@ export const UI_STRINGS: Record<
     fullscreenLabel: 'Fullscreen',
     fullscreenEnter: 'Enter Fullscreen',
     fullscreenExit: 'Exit Fullscreen',
+    fullscreenExitShort: 'Exit',
     fullscreenIosHint:
       'This mobile browser restricts auto-fullscreen — tap Share → Add to Home Screen for a full-screen experience.',
     hubLaunchCta: 'Greet Now',

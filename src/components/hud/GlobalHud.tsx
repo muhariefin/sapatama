@@ -125,16 +125,18 @@ export function GlobalHud({ effectiveTheme }: GlobalHudProps) {
             </button>
           )}
 
-          <button
-            type="button"
-            className="hud-icon-btn"
-            onClick={() => void toggleFullscreen()}
-            aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
-            title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
-            aria-pressed={isFullscreen}
-          >
-            {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
-          </button>
+          {mode !== 'TITLE' && (
+            <button
+              type="button"
+              className="hud-icon-btn"
+              onClick={() => void toggleFullscreen()}
+              aria-label={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              title={isFullscreen ? t.fullscreenExit : t.fullscreenEnter}
+              aria-pressed={isFullscreen}
+            >
+              {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+          )}
 
           <button
             type="button"

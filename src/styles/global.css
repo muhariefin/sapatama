@@ -580,7 +580,8 @@ body,
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
 }
 
-.apple-toolbar-pill:hover {
+.apple-toolbar-pill:hover,
+.apple-toolbar-pill.active {
   background: var(--apple-seg-active-bg);
   color: var(--apple-seg-active-text);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
@@ -3570,7 +3571,7 @@ select {
     justify-content: flex-end;
     flex-wrap: nowrap;
     gap: 4px;
-    padding-right: 78px;
+    padding-right: 44px;
     min-width: 0;
   }
 
@@ -4118,7 +4119,8 @@ select {
     display: none;
   }
 
-  .title-controls-cluster .apple-seg-btn span {
+  .title-controls-cluster .apple-seg-btn span,
+  .toolbar-fs-label {
     display: none;
   }
 
