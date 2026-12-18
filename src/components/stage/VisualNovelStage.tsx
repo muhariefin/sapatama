@@ -376,7 +376,11 @@ export function VisualNovelStage() {
       </div>
 
       {/* Z-25 / Z-40: Dialogue / Narration Box + Choice Stack IN FRONT + Gold Next CTA */}
-      <div className={`vn-dialogue-region ${hasChoices ? 'has-choices' : ''}`}>
+      <div
+        className={`vn-dialogue-region ${
+          hasChoices ? `has-choices choices-side-${resolvedChoiceSide}` : ''
+        }`}
+      >
         <div className={`vn-text-box-wrapper ${boxStateClass}`}>
           {speakerChar && (
             <div

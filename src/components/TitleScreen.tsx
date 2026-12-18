@@ -458,7 +458,10 @@ export function TitleScreen() {
             onClick={() => void startNewGame()}
           >
             <span>
-              {t.startNew} ({activeStudentRole} {activeLevel}) — {activeContent.gugusName}
+              {t.startNew}
+              <span className="cta-long-suffix">
+                {' '}({activeStudentRole} {activeLevel}) — {activeContent.gugusName}
+              </span>
             </span>
             <ArrowRight size={18} />
           </button>
