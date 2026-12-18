@@ -446,7 +446,10 @@ export function TitleScreen() {
             >
               <RotateCcw size={15} />
               <span>
-                {t.continueGame} ({savedProfile.level} • {savedProfile.content[locale].gugusName})
+                {t.continueGame}
+                <span className="cta-long-suffix">
+                  {' '}({savedProfile.level} • {savedProfile.content[locale].gugusName})
+                </span>
               </span>
             </button>
           )}
